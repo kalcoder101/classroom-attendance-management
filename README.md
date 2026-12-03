@@ -72,6 +72,12 @@ The diagram below maps the application architecture, navigational transitions (`
 
 ![Take Attendance Sequence Diagram](docs/sequencediagram.png)
 
+### Database Schema (ERD)
+
+![Class Attendance Database Schema](docs/database_erd.png)
+
+The local SQLite schema (`class_attendance.db`) links `teachers` → `classes` → `students` → `attendance`, with auto-incrementing primary keys and `ON DELETE CASCADE` foreign keys.
+
 ---
 
 ## Android Menu & Dialog Architecture
