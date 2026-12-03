@@ -4,7 +4,11 @@
     <!-- Needed to post the "attendance saved" notification on API 33+ -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- For ContentProvider (ContactsContract) -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+
     <application
+        android:name=".ClassAttendanceApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -37,6 +41,11 @@
             android:name=".DashboardActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="Settings"
+            android:parentActivityName=".DashboardActivity" />
         <activity
             android:name=".ClassListActivity"
             android:exported="false"

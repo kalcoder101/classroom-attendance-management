@@ -2,6 +2,7 @@ package com.kal.classattendance;
 
 import android.Manifest;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -23,6 +24,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.preference.PreferenceManager;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
@@ -84,6 +86,10 @@ public class TakeAttendanceActivity extends AppCompatActivity {
     // The roster is loaded in onCreate; later resumes only refresh it
     private boolean firstResume = true;
 
+    // User preferences from Settings (status defaults / save confirmation)
+    private String defaultStatus = AttendanceDao.STATUS_PRESENT;
+    private boolean confirmBeforeSave = true;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -98,6 +104,16 @@ public class TakeAttendanceActivity extends AppCompatActivity {
         studentDao = new StudentDao(this);
         attendanceDao = new AttendanceDao(this);
         inflater = LayoutInflater.from(this);
+
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        defaultStatus = prefs.getString("pref_default_status", AttendanceDao.STATUS_PRESENT);
+        if (!AttendanceDao.STATUS_PRESENT.equals(defaultStatus)
+                && !AttendanceDao.STATUS_ABSENT.equals(defaultStatus)
+                && !AttendanceDao.STATUS_LATE.equals(defaultStatus)) {
+            defaultStatus = AttendanceDao.STATUS_PRESENT;
+        }
+        confirmBeforeSave = prefs.getBoolean("pref_confirm_save", true);
+        ClassAttendanceApp.applyMinAttendanceThreshold(prefs);
 
         classId = getIntent().getLongExtra(ClassListActivity.EXTRA_CLASS_ID, -1);
         teacherId = getIntent().getLongExtra(LoginActivity.EXTRA_TEACHER_ID, -1);
@@ -336,8 +352,8 @@ public class TakeAttendanceActivity extends AppCompatActivity {
             } else if (savedStatuses.containsKey(student.getId())) {
                 status = savedStatuses.get(student.getId());
             } else {
-                // Unmarked students default to Present
-                status = AttendanceDao.STATUS_PRESENT;
+                // Unmarked students use the default status chosen in Settings
+                status = defaultStatus;
             }
             statuses.put(student.getId(), status);
         }
@@ -350,7 +366,7 @@ public class TakeAttendanceActivity extends AppCompatActivity {
         if (students == null || students.isEmpty()) return false;
         for (Student student : students) {
             String saved = savedStatuses.get(student.getId());
-            if (saved == null) saved = AttendanceDao.STATUS_PRESENT;
+            if (saved == null) saved = defaultStatus;
             String current = statuses.get(student.getId());
             if (!saved.equals(current)) return true;
         }
@@ -542,7 +558,21 @@ public class TakeAttendanceActivity extends AppCompatActivity {
     }
 
     /** Saves the session and every mark, then returns to the previous screen. */
+    /** Asks for confirmation (when enabled in Settings), then saves the marks. */
     private void saveAttendance() {
+        if (!confirmBeforeSave) {
+            performSave();
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.confirm_save_title)
+                .setMessage(getString(R.string.confirm_save_message, classLabel))
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> performSave())
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void performSave() {
         if (students == null || students.isEmpty()) {
             Toast.makeText(this, R.string.no_students_in_class, Toast.LENGTH_SHORT).show();
             return;

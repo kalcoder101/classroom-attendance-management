@@ -153,6 +153,10 @@ public class DashboardActivity extends AppCompatActivity {
         // Notification settings (reminder time / on-off)
         findViewById(R.id.btnOverflow).setOnClickListener(this::showOverflowMenu);
 
+        // App settings (dark theme, attendance defaults, DB backup, policy)
+        findViewById(R.id.btnSettings).setOnClickListener(v ->
+                startActivity(new Intent(this, SettingsActivity.class)));
+
         // Keep the recurring reminder + weekly digest scheduled for this teacher
         if (teacherId != -1) {
             ReminderScheduler.scheduleAll(this);

@@ -32,6 +32,17 @@
             android:textSize="20sp" />
 
         <ImageView
+            android:id="@+id/btnSettings"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="Settings"
+            android:focusable="true"
+            android:padding="12dp"
+            android:src="@drawable/ic_settings" />
+
+        <ImageView
             android:id="@+id/btnOverflow"
             android:layout_width="48dp"
             android:layout_height="48dp"
@@ -91,7 +102,7 @@
                     android:paddingTop="3dp"
                     android:paddingEnd="10dp"
                     android:paddingBottom="3dp"
-                    android:textColor="@color/primary_blue"
+                    android:textColor="@color/accent_blue"
                     android:textSize="11sp" />
 
                 <!-- Time-aware Greeting -->
@@ -391,7 +402,7 @@
                             android:paddingTop="2dp"
                             android:paddingEnd="8dp"
                             android:paddingBottom="2dp"
-                            android:textColor="@color/primary_blue"
+                            android:textColor="@color/accent_blue"
                             android:textSize="11sp" />
                     </LinearLayout>
 

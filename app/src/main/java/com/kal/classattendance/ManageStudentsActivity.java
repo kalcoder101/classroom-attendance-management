@@ -320,7 +320,7 @@ public class ManageStudentsActivity extends AppCompatActivity {
                 .append(String.format(Locale.US, "Attendance rate: %.1f%%", stat.attendanceRate));
         if (stat.isAtRisk()) {
             message.append("\n\nAt risk: attendance is below ")
-                    .append(Math.round(AttendanceDao.AT_RISK_THRESHOLD))
+                    .append(Math.round(AttendanceDao.getAtRiskThreshold()))
                     .append("%");
         }
         return message.toString();

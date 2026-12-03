@@ -153,6 +153,11 @@
     <string name="mark_a">A</string>
     <string name="mark_l">L</string>
     <string name="save_attendance">Save Attendance</string>
+    <string name="confirm_save_title">Save attendance?</string>
+    <string name="confirm_save_message">Submit the attendance marks for %1$s?</string>
+    <string name="import_from_contacts">Import Student from Contacts</string>
+    <string name="contacts_permission_denied">Contacts permission denied</string>
+    <string name="contact_imported">Imported: %1$s</string>
 
     <string name="menu_sort_by">Sort by</string>
     <string name="menu_sort_name">Name</string>

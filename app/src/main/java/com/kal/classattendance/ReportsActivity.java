@@ -2,6 +2,7 @@ package com.kal.classattendance;
 
 import android.content.ClipData;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -18,6 +19,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.preference.PreferenceManager;
 
 import com.google.android.material.button.MaterialButton;
 import com.kal.classattendance.data.AttendanceDao;
@@ -80,6 +82,10 @@ public class ReportsActivity extends AppCompatActivity {
 
         attendanceDao = new AttendanceDao(this);
         classDao = new ClassDao(this);
+
+        // Honour the threshold chosen in Settings for at-risk highlighting/PDF
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        ClassAttendanceApp.applyMinAttendanceThreshold(prefs);
 
         // Bind UI Views
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());

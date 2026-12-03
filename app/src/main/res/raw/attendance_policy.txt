@@ -1,0 +1,5 @@
+CLASSROOM ATTENDANCE POLICY
+===========================
+1. Minimum Requirement: Students must maintain at least 75% attendance to qualify for final exams.
+2. Late Arrivals: Arriving more than 15 minutes late is recorded as Late; 3 Lates count as 1 Absence.
+3. Data Privacy: All attendance records are stored locally in the app's sandboxed SQLite database.

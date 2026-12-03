@@ -176,8 +176,21 @@ public class AttendanceDao {
     /** Below this rate a student is reported as at risk (in percent). */
     public static final float AT_RISK_THRESHOLD = 75f;
 
+    // Runtime threshold, overridable from Settings (pref_min_attendance_pct)
+    private static volatile float atRiskThreshold = AT_RISK_THRESHOLD;
+
+    public static float getAtRiskThreshold() {
+        return atRiskThreshold;
+    }
+
+    public static void setAtRiskThreshold(float percent) {
+        if (percent > 0f && percent <= 100f) {
+            atRiskThreshold = percent;
+        }
+    }
+
     public static boolean isBelowAtRiskThreshold(int present, int late, int total) {
-        return total > 0 && attendanceRate(present, late, total) < AT_RISK_THRESHOLD;
+        return total > 0 && attendanceRate(present, late, total) < atRiskThreshold;
     }
 
     // ==================== Reports & Analytics Support ====================

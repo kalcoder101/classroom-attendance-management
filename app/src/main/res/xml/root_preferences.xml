@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="Appearance">
+        <SwitchPreferenceCompat
+            app:key="pref_dark_mode"
+            app:title="Dark Theme"
+            app:summary="Switch between light and dark appearance"
+            app:defaultValue="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Attendance Defaults">
+        <ListPreference
+            app:key="pref_default_status"
+            app:title="Default Attendance Status"
+            app:entries="@array/default_status_entries"
+            app:entryValues="@array/default_status_values"
+            app:defaultValue="PRESENT"
+            app:useSimpleSummaryProvider="true" />
+
+        <EditTextPreference
+            app:key="pref_min_attendance_pct"
+            app:title="Minimum Attendance Threshold (%)"
+            app:defaultValue="75"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            app:key="pref_confirm_save"
+            app:title="Confirm Before Submitting"
+            app:summary="Show a confirmation dialog when saving attendance"
+            app:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Data &amp; Storage">
+        <Preference
+            app:key="pref_backup_db"
+            app:title="Backup Database (SAF)"
+            app:summary="Export SQLite database file to device storage" />
+
+        <Preference
+            app:key="pref_view_policy"
+            app:title="Attendance Policy"
+            app:summary="Read bundled policy guidelines (res/raw)" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="Security">
+        <Preference
+            app:key="pref_security_info"
+            app:title="Session Encryption"
+            app:summary="Active (Android Keystore / EncryptedSharedPreferences)"
+            app:selectable="false" />
+    </PreferenceCategory>
+
+</PreferenceScreen>
