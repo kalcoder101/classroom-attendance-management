@@ -2,7 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <!-- Generic card/sheet surface; overridden in values-night -->
+    <color name="surface">#FFFFFFFF</color>
     <color name="primary_blue">#1E5FC0</color>
+    <color name="accent_blue">#1E5FC0</color>
+    <color name="card_ripple">#221E5FC0</color>
+    <color name="card_stroke">#00000000</color>
     <color name="tagline_white">#D6E4FF</color>
     <color name="link_light">#8CC1FF</color>
     <!-- Brand Palette based on your Logo (Image 12) -->

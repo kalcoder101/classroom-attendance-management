@@ -3,11 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@drawable/card"
     android:orientation="vertical"
     android:paddingStart="24dp"
     android:paddingTop="20dp"
     android:paddingEnd="24dp"
-    android:paddingBottom="12dp">
+    android:paddingBottom="20dp">
 
     <TextView
         android:layout_width="wrap_content"
@@ -46,6 +47,7 @@
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
         android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_hint"
         android:textSize="14sp" />
 
     <!-- Student ID -->
@@ -69,6 +71,7 @@
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
         android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_hint"
         android:textSize="14sp" />
 
     <!-- Class Selector -->
@@ -88,8 +91,7 @@
         android:layout_marginTop="6dp"
         android:background="@drawable/dropdown_box"
         android:paddingStart="8dp"
-        android:paddingEnd="40dp"
-        android:theme="@style/ThemeOverlay.AppCompat.Light" />
+        android:paddingEnd="40dp" />
 
     <LinearLayout
         android:layout_width="match_parent"

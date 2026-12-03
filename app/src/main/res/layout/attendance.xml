@@ -21,7 +21,7 @@
         app:menu="@menu/menu_take_attendance"
         app:navigationContentDescription="@string/back_description"
         app:navigationIcon="@drawable/ic_arrow_back"
-        app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.DayNight"
         app:title="@string/take_attendance"
         app:titleMarginStart="8dp"
         app:titleTextColor="@color/white" />
@@ -81,13 +81,13 @@
                         android:paddingStart="12dp"
                         android:paddingEnd="14dp"
                         android:textAllCaps="false"
-                        android:textColor="@color/primary_blue"
+                        android:textColor="@color/accent_blue"
                         android:textSize="13sp"
                         app:cornerRadius="12dp"
                         app:icon="@drawable/ic_calendar"
                         app:iconPadding="8dp"
                         app:iconSize="18dp"
-                        app:iconTint="@color/primary_blue"
+                        app:iconTint="@color/accent_blue"
                         app:strokeColor="@color/divider_gray"
                         app:strokeWidth="1dp" />
                 </LinearLayout>
@@ -157,11 +157,11 @@
                     android:insetBottom="0dp"
                     android:text="@string/mark_all_present"
                     android:textAllCaps="false"
-                    android:textColor="@color/primary_blue"
+                    android:textColor="@color/accent_blue"
                     android:textSize="15sp"
                     android:textStyle="bold"
                     app:cornerRadius="12dp"
-                    app:strokeColor="@color/primary_blue"
+                    app:strokeColor="@color/accent_blue"
                     app:strokeWidth="1.5dp" />
             </LinearLayout>
 

@@ -60,7 +60,7 @@ public class AttendanceChartView extends View {
     }
 
     private void init(Context context) {
-        primaryColor = ContextCompat.getColor(context, R.color.primary_blue);
+        primaryColor = ContextCompat.getColor(context, R.color.accent_blue);
         gridColor = ContextCompat.getColor(context, R.color.divider_gray);
         textColor = ContextCompat.getColor(context, R.color.text_secondary);
         presentColor = ContextCompat.getColor(context, R.color.present_text);
@@ -73,12 +73,13 @@ public class AttendanceChartView extends View {
         linePaint.setStrokeCap(Paint.Cap.ROUND);
         linePaint.setStrokeJoin(Paint.Join.ROUND);
 
+        fillPaint.setColor(Color.argb(40, Color.red(primaryColor), Color.green(primaryColor), Color.blue(primaryColor)));
         fillPaint.setStyle(Paint.Style.FILL);
 
         pointPaint.setColor(primaryColor);
         pointPaint.setStyle(Paint.Style.FILL);
 
-        pointInnerPaint.setColor(Color.WHITE);
+        pointInnerPaint.setColor(ContextCompat.getColor(context, R.color.surface));
         pointInnerPaint.setStyle(Paint.Style.FILL);
 
         textPaint.setColor(textColor);
@@ -168,7 +169,6 @@ public class AttendanceChartView extends View {
             fillPath.lineTo(xCoords[0], paddingTop + plotHeight);
             fillPath.close();
 
-            fillPaint.setColor(Color.argb(35, 30, 95, 192));
             canvas.drawPath(fillPath, fillPaint);
 
             // Draw line

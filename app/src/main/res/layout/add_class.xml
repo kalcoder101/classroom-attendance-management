@@ -114,8 +114,7 @@
             android:background="@drawable/dropdown_box"
             android:entries="@array/year_options"
             android:paddingStart="8dp"
-            android:paddingEnd="40dp"
-            android:theme="@style/ThemeOverlay.AppCompat.Light" />
+            android:paddingEnd="40dp" />
 
         <!-- Section -->
         <TextView
@@ -136,8 +135,7 @@
             android:background="@drawable/dropdown_box"
             android:entries="@array/section_options"
             android:paddingStart="8dp"
-            android:paddingEnd="40dp"
-            android:theme="@style/ThemeOverlay.AppCompat.Light" />
+            android:paddingEnd="40dp" />
 
         <!-- Buttons -->
         <com.google.android.material.button.MaterialButton
@@ -167,11 +165,11 @@
             android:insetBottom="0dp"
             android:text="@string/btn_cancel"
             android:textAllCaps="false"
-            android:textColor="@color/primary_blue"
+            android:textColor="@color/accent_blue"
             android:textSize="16sp"
             android:textStyle="bold"
             app:cornerRadius="12dp"
-            app:strokeColor="@color/primary_blue"
+            app:strokeColor="@color/accent_blue"
             app:strokeWidth="1.5dp" />
 
       </LinearLayout>

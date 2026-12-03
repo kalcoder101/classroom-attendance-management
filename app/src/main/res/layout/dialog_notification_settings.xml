@@ -63,10 +63,10 @@
         android:layout_marginTop="8dp"
         android:text="@string/btn_change_time"
         android:textAllCaps="false"
-        android:textColor="@color/primary_blue"
+        android:textColor="@color/accent_blue"
         android:textSize="14sp"
         app:cornerRadius="10dp"
-        app:strokeColor="@color/primary_blue"
+        app:strokeColor="@color/accent_blue"
         app:strokeWidth="1dp" />
 
     <TextView

@@ -34,7 +34,7 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="16dp"
             android:text="@string/login_title"
-            android:textColor="@color/text_primary"
+            android:textColor="@color/white"
             android:textSize="28sp"
             android:textStyle="bold" />
 
@@ -45,7 +45,7 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="4dp"
             android:text="@string/login_subtitle"
-            android:textColor="@color/text_secondary"
+            android:textColor="@color/tagline_white"
             android:textSize="15sp" />
 
         <!-- Form card -->

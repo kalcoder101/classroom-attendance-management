@@ -42,7 +42,7 @@
                 android:paddingTop="3dp"
                 android:paddingEnd="8dp"
                 android:paddingBottom="3dp"
-                android:textColor="@color/primary_blue"
+                android:textColor="@color/accent_blue"
                 android:textSize="12sp" />
         </LinearLayout>
 

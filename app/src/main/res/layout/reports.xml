@@ -105,8 +105,7 @@
                     android:layout_marginTop="6dp"
                     android:background="@drawable/dropdown_box"
                     android:paddingStart="8dp"
-                    android:paddingEnd="40dp"
-                    android:theme="@style/ThemeOverlay.AppCompat.Light" />
+                    android:paddingEnd="40dp" />
             </LinearLayout>
 
             <!-- Overall KPI Summary card -->
@@ -146,7 +145,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:fontFamily="sans-serif-bold"
-                            android:textColor="@color/primary_blue"
+                            android:textColor="@color/accent_blue"
                             android:textSize="32sp" />
                     </LinearLayout>
 

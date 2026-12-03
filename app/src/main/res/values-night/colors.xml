@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark palette used when the in-app "Dark Theme" switch (or the system
+         setting) selects night mode. Names match values/colors.xml so all
+         layouts/drawables pick these up automatically. -->
+
+    <!-- Generic surfaces -->
+    <color name="surface">#FF161B23</color>
+    <color name="background_light">#FF0F1218</color>
+    <color name="input_fill">#FF171C24</color>
+    <color name="icon_tile">#FF1F2A3D</color>
+    <color name="divider_gray">#FF232A36</color>
+    <color name="border_gray">#FF333C4A</color>
+
+    <!-- Text -->
+    <color name="text_primary">#FFE6EDF7</color>
+    <color name="text_secondary">#FFB4C0D3</color>
+    <color name="text_hint">#FF8B98AA</color>
+
+    <!-- Foreground accents on dark surfaces -->
+    <color name="accent_blue">#FF7AB0FF</color>
+    <color name="danger_red">#FFF28B82</color>
+    <color name="card_ripple">#337AB0FF</color>
+    <color name="card_stroke">#FF232A36</color>
+
+    <!-- Attendance status chips -->
+    <color name="present_bg">#FF12301E</color>
+    <color name="present_text">#FF7BD6A0</color>
+    <color name="absent_bg">#FF35191B</color>
+    <color name="absent_text">#FFF09A93</color>
+    <color name="late_bg">#FF35280F</color>
+    <color name="late_text">#FFF2C47E</color>
+</resources>
