@@ -17,6 +17,7 @@ public final class NotificationPrefs {
     private static final String KEY_REMINDER_HOUR = "reminder_hour";
     private static final String KEY_REMINDER_MINUTE = "reminder_minute";
     private static final String KEY_DIGEST_ENABLED = "digest_enabled";
+    private static final String KEY_PERMISSION_REQUESTED = "permission_requested";
 
     /** Default reminder time: 5:00 PM, after a typical school day. */
     public static final int DEFAULT_HOUR = 17;
@@ -58,5 +59,13 @@ public final class NotificationPrefs {
 
     public void setDigestEnabled(boolean enabled) {
         prefs.edit().putBoolean(KEY_DIGEST_ENABLED, enabled).apply();
+    }
+
+    public boolean hasRequestedPermission() {
+        return prefs.getBoolean(KEY_PERMISSION_REQUESTED, false);
+    }
+
+    public void setPermissionRequested() {
+        prefs.edit().putBoolean(KEY_PERMISSION_REQUESTED, true).apply();
     }
 }

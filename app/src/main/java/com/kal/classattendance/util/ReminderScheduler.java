@@ -31,27 +31,32 @@ public final class ReminderScheduler {
         NotificationPrefs prefs = new NotificationPrefs(context);
 
         if (prefs.isReminderEnabled()) {
-            scheduleDailyReminder(context, prefs.reminderHour(), prefs.reminderMinute());
+            scheduleDailyReminder(context, prefs.reminderHour(), prefs.reminderMinute(),
+                    ExistingPeriodicWorkPolicy.KEEP);
         } else {
             cancelReminder(context);
         }
 
         if (prefs.isDigestEnabled()) {
-            scheduleWeeklyDigest(context);
+            scheduleWeeklyDigest(context, ExistingPeriodicWorkPolicy.KEEP);
         } else {
             cancelDigest(context);
         }
     }
 
     public static void scheduleDailyReminder(Context context, int hour, int minute) {
+        scheduleDailyReminder(context, hour, minute, ExistingPeriodicWorkPolicy.UPDATE);
+    }
+
+    private static void scheduleDailyReminder(Context context, int hour, int minute,
+                                              ExistingPeriodicWorkPolicy policy) {
         WorkManager workManager = WorkManager.getInstance(context);
         PeriodicWorkRequest request = new PeriodicWorkRequest.Builder(
                 AttendanceReminderWorker.class, 1, TimeUnit.DAYS)
                 .setInitialDelay(delayUntilNext(hour, minute), TimeUnit.MILLISECONDS)
                 .addTag(WORK_REMINDER)
                 .build();
-        workManager.enqueueUniquePeriodicWork(WORK_REMINDER,
-                ExistingPeriodicWorkPolicy.UPDATE, request);
+        workManager.enqueueUniquePeriodicWork(WORK_REMINDER, policy, request);
     }
 
     public static void cancelReminder(Context context) {
@@ -59,6 +64,10 @@ public final class ReminderScheduler {
     }
 
     public static void scheduleWeeklyDigest(Context context) {
+        scheduleWeeklyDigest(context, ExistingPeriodicWorkPolicy.UPDATE);
+    }
+
+    private static void scheduleWeeklyDigest(Context context, ExistingPeriodicWorkPolicy policy) {
         WorkManager workManager = WorkManager.getInstance(context);
         PeriodicWorkRequest request = new PeriodicWorkRequest.Builder(
                 WeeklyDigestWorker.class, 7, TimeUnit.DAYS)
@@ -66,8 +75,7 @@ public final class ReminderScheduler {
                         TimeUnit.MILLISECONDS)
                 .addTag(WORK_DIGEST)
                 .build();
-        workManager.enqueueUniquePeriodicWork(WORK_DIGEST,
-                ExistingPeriodicWorkPolicy.UPDATE, request);
+        workManager.enqueueUniquePeriodicWork(WORK_DIGEST, policy, request);
     }
 
     public static void cancelDigest(Context context) {

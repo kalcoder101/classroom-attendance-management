@@ -1,16 +1,21 @@
 package com.kal.classattendance;
 
+import android.Manifest;
 import android.app.TimePickerDialog;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.format.DateFormat;
 import android.view.View;
 import android.widget.PopupMenu;
 import android.widget.TextView;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
@@ -62,6 +67,15 @@ public class DashboardActivity extends AppCompatActivity {
     private TextView tvLastChipPresent;
     private TextView tvLastChipAbsent;
     private TextView tvLastChipLate;
+    private TextView activeBlockedHint;
+
+    private final ActivityResultLauncher<String> notificationPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
+                if (activeBlockedHint != null) {
+                    activeBlockedHint.setVisibility(
+                            AttendanceNotifier.canPost(this) ? View.GONE : View.VISIBLE);
+                }
+            });
 
     /** Refreshes the dashboard as soon as attendance is saved anywhere in the app. */
     private final BroadcastReceiver attendanceSavedReceiver = new BroadcastReceiver() {
@@ -160,7 +174,23 @@ public class DashboardActivity extends AppCompatActivity {
         // Keep the recurring reminder + weekly digest scheduled for this teacher
         if (teacherId != -1) {
             ReminderScheduler.scheduleAll(this);
+            requestNotificationPermissionIfNeeded(false);
         }
+    }
+
+    private void requestNotificationPermissionIfNeeded(boolean forceAsk) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+                || ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                        == PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        NotificationPrefs prefs = new NotificationPrefs(this);
+        if (!forceAsk && (!prefs.isReminderEnabled() && !prefs.isDigestEnabled()
+                || prefs.hasRequestedPermission())) {
+            return;
+        }
+        prefs.setPermissionRequested();
+        notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
     }
 
     /** Small overflow menu in the app bar; currently only notification settings. */
@@ -188,8 +218,10 @@ public class DashboardActivity extends AppCompatActivity {
         updateReminderTimeLabel(tvTime, prefs);
         updateReminderControls(prefs, tvTime, btnChangeTime);
 
+        activeBlockedHint = tvBlockedHint;
         if (!AttendanceNotifier.canPost(this)) {
             tvBlockedHint.setVisibility(View.VISIBLE);
+            requestNotificationPermissionIfNeeded(false);
         }
 
         toggle.setOnCheckedChangeListener((button, checked) -> {
@@ -198,6 +230,7 @@ public class DashboardActivity extends AppCompatActivity {
             if (checked) {
                 ReminderScheduler.scheduleDailyReminder(this,
                         prefs.reminderHour(), prefs.reminderMinute());
+                requestNotificationPermissionIfNeeded(true);
             } else {
                 ReminderScheduler.cancelReminder(this);
             }
@@ -207,6 +240,7 @@ public class DashboardActivity extends AppCompatActivity {
                 .setView(view)
                 .setPositiveButton(R.string.btn_done, null)
                 .create();
+        dialog.setOnDismissListener(d -> activeBlockedHint = null);
         dialog.show();
 
         btnChangeTime.setOnClickListener(v -> {
