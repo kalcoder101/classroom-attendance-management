@@ -1,13 +1,21 @@
 package com.kal.classattendance;
 
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.database.Cursor;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.ContactsContract;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -31,6 +39,24 @@ public class AddStudentActivity extends AppCompatActivity {
     private Spinner spClass;
     private EditText etStudentId;
     private EditText etStudentName;
+
+    // Opens the system contact picker, then fills the name field
+    private final ActivityResultLauncher<Void> pickContactLauncher =
+            registerForActivityResult(new ActivityResultContracts.PickContact(), contactUri -> {
+                if (contactUri != null) {
+                    loadContactDetails(contactUri);
+                }
+            });
+
+    // Asks for READ_CONTACTS before opening the picker
+    private final ActivityResultLauncher<String> contactPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
+                if (isGranted) {
+                    pickContactLauncher.launch(null);
+                } else {
+                    Toast.makeText(this, R.string.contacts_permission_denied, Toast.LENGTH_SHORT).show();
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -84,8 +110,37 @@ public class AddStudentActivity extends AppCompatActivity {
         btnSave.setOnClickListener(v -> saveStudent(true));
         btnDone.setOnClickListener(v -> saveStudent(false));
 
+        findViewById(R.id.btnImportContact).setOnClickListener(v -> {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_CONTACTS)
+                    == PackageManager.PERMISSION_GRANTED) {
+                pickContactLauncher.launch(null);
+            } else {
+                contactPermissionLauncher.launch(Manifest.permission.READ_CONTACTS);
+            }
+        });
+
         // Back arrow returns to the previous screen
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+    }
+
+    /** Reads the picked contact's display name and pre-fills the name field. */
+    private void loadContactDetails(Uri contactUri) {
+        String[] projection = {ContactsContract.Contacts.DISPLAY_NAME};
+        try (Cursor cursor = getContentResolver().query(contactUri, projection, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                int nameIdx = cursor.getColumnIndex(ContactsContract.Contacts.DISPLAY_NAME);
+                if (nameIdx >= 0) {
+                    String name = cursor.getString(nameIdx);
+                    if (name != null && !name.trim().isEmpty()) {
+                        etStudentName.setText(name);
+                        Toast.makeText(this, getString(R.string.contact_imported, name),
+                                Toast.LENGTH_SHORT).show();
+                    }
+                }
+            }
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.contacts_permission_denied, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void saveStudent(boolean addAnother) {

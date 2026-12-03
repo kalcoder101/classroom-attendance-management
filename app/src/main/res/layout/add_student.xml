@@ -88,8 +88,7 @@
                     android:background="@drawable/dropdown_box"
                     android:entries="@array/class_options"
                     android:paddingStart="8dp"
-                    android:paddingEnd="40dp"
-                    android:theme="@style/ThemeOverlay.AppCompat.Light" />
+                    android:paddingEnd="40dp" />
 
                 <!-- Student ID -->
                 <TextView
@@ -143,6 +142,23 @@
                     android:textColorHint="@color/text_hint"
                     android:textSize="16sp" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnImportContact"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="16dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/import_from_contacts"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent_blue"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="12dp"
+                    app:strokeColor="@color/accent_blue"
+                    app:strokeWidth="1.5dp" />
+
                 <!-- Buttons -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSaveAddAnother"
@@ -171,11 +187,11 @@
                     android:insetBottom="0dp"
                     android:text="@string/btn_done"
                     android:textAllCaps="false"
-                    android:textColor="@color/primary_blue"
+                    android:textColor="@color/accent_blue"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     app:cornerRadius="12dp"
-                    app:strokeColor="@color/primary_blue"
+                    app:strokeColor="@color/accent_blue"
                     app:strokeWidth="1.5dp" />
 
             </LinearLayout>
