@@ -612,7 +612,7 @@ public class TakeAttendanceActivity extends AppCompatActivity {
         }
     }
 
-    /** Posts a low-attendance alert if any student in this class is now below 75%. */
+    /** Posts a low-attendance alert if any student in this class is below the at-risk threshold. */
     private void notifyAtRiskStudents() {
         List<StudentRosterStat> roster = attendanceDao.getStudentRosterStats(teacherId, classId);
         int atRisk = 0;

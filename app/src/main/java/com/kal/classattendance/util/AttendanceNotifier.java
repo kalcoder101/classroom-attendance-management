@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
 
+import androidx.annotation.RequiresApi;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
@@ -16,6 +17,7 @@ import androidx.core.content.ContextCompat;
 import com.kal.classattendance.ClassListActivity;
 import com.kal.classattendance.R;
 import com.kal.classattendance.ReportsActivity;
+import com.kal.classattendance.data.AttendanceDao;
 import com.kal.classattendance.model.SchoolClass;
 
 import java.util.List;
@@ -80,6 +82,7 @@ public final class AttendanceNotifier {
                 NotificationManager.IMPORTANCE_LOW);
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private static void createChannel(Context context, NotificationManager manager, String id,
                                       int nameRes, int descriptionRes, int importance) {
         NotificationChannel channel = new NotificationChannel(
@@ -205,8 +208,9 @@ public final class AttendanceNotifier {
         PendingIntent contentIntent = PendingIntent.getActivity(context, notificationId,
                 intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
+        int threshold = Math.round(AttendanceDao.getAtRiskThreshold());
         String body = context.getResources().getQuantityString(
-                R.plurals.at_risk_body, atRiskCount, atRiskCount);
+                R.plurals.at_risk_body, atRiskCount, atRiskCount, threshold);
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_AT_RISK)
                 .setSmallIcon(R.drawable.ic_reports)
